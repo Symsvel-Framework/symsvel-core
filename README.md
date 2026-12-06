@@ -9,6 +9,12 @@
 <p align="center"><a href="https://symsvel.com/">Site officiel</a> · <a href="https://doc.symsvel.com/">Documentation développeur</a></p>
 <!-- symsvel-brand:end -->
 
+> [!IMPORTANT]
+> **Vous souhaitez utiliser SymSvel ? Rendez-vous sur [SymSvel CLI](https://github.com/Symsvel-Framework/symsvel-cli).** Ce dépôt est un **composant du framework**, pas un point d'installation autonome. Création de projets, installation des modules et mises à jour passent par la CLI. Les éventuelles commandes Composer, npm ou Symfony décrites ci-dessous concernent le travail des mainteneurs, sauf indication explicite contraire.
+
+> [!WARNING]
+> **SymSvel est en cours de développement.** Les fonctionnalités et procédures peuvent évoluer ou présenter des anomalies. **Utilisation à vos risques et périls.**
+
 Bundle Symfony de runtime technique : package Composer `symsvel-framework/core`.
 
 Le dépôt contient actuellement :
@@ -77,3 +83,9 @@ Ce dépôt est distribué sous [licence MIT](LICENSE). Le code peut être utilis
 FR : le subscriber Core projette uniquement l'état booléen transmis par Settings dans `_symsvel_functional_maintenance`. Il n'accède ni à la BDD, ni au marqueur technique. Les objets JSON reçoivent `maintenance` en premier sans réencoder le contenu métier ; le champ est réservé, les réponses 503 déjà décorées sont conservées. Les clients lisent en priorité `X-SymSvel-Maintenance` (true/false) et `X-SymSvel-Maintenance-Mode` (functional quand actif). Les tableaux JSON, documents OpenAPI, téléchargements, flux, HEAD, 204 et redirections gardent leur corps. Les réponses portant l'état sont no-store. Si l'état n'a pas été établi (Core isolé, erreur de lecture ou routage), aucune valeur n'est inventée. Les tests de contrôleurs isolés conservent leur enveloppe historique. Le Back doit exposer ces en-têtes CORS et qualifier le contrat avec Settings réellement installé. Aucune logique métier dans Core.
 
 EN: the Core subscriber projects only the boolean supplied by Settings through `_symsvel_functional_maintenance`; it has no database or technical marker dependency. JSON objects receive `maintenance` first without re-encoding business data; this is a reserved key, already decorated 503 responses are preserved. Clients prioritize `X-SymSvel-Maintenance` (true/false) and `X-SymSvel-Maintenance-Mode` (functional when active). JSON lists, OpenAPI documents, downloads, streams, HEAD, 204 and redirects keep their original bodies. State-bearing responses are no-store. If no state was established (standalone Core, read or routing failure), no value is invented. Isolated controller tests retain their original envelope. Back must expose CORS headers and qualify the contract with installed Settings. Core contains no business policy.
+
+## Participer et soutenir le projet
+
+SymSvel est un projet en cours de développement. Pour contribuer, proposer une amélioration ou échanger avec le mainteneur : **[xavier@xavier-tezza.fr](mailto:xavier@xavier-tezza.fr)**.
+
+SymSvel vous est utile et vous souhaitez me remercier ? **Offrez-moi une bière ! 🍺** (lien PayPal à compléter avant l'ouverture publique).
